@@ -14,7 +14,7 @@ services:
   # missing is created by Docker as root), so this one-shot step hands them to
   # uid 1000, the user the server runs as, before the server starts.
   permissions:
-    image: ghcr.io/sam-apostel/prusa-connect:0.1.0-beta.2@sha256:24bcf0ecb1321d6e964152d931075e98a8f56f78de1e684f4385482107f4277f
+    image: ghcr.io/sam-apostel/prusa-connect:0.1.0-beta.3@sha256:8452bfeeb54505e4a5bb732b2611fc6bc0d6cb9bedb3134c1b73a5216142fa4a
     user: "0:0"
     entrypoint: ["/bin/chown", "-R", "1000:1000", "/config", "/storage"]
     restart: "no"
@@ -25,7 +25,7 @@ services:
   server:
     # Built from the unmodified upstream release by .github/workflows/build.yml
     # (Prusa publishes no image). Bumped by .github/workflows/update.yml.
-    image: ghcr.io/sam-apostel/prusa-connect:0.1.0-beta.2@sha256:24bcf0ecb1321d6e964152d931075e98a8f56f78de1e684f4385482107f4277f
+    image: ghcr.io/sam-apostel/prusa-connect:0.1.0-beta.3@sha256:8452bfeeb54505e4a5bb732b2611fc6bc0d6cb9bedb3134c1b73a5216142fa4a
     # The image's own user is uid 10001; umbrelOS's data folders belong to
     # uid 1000 (see permissions above), so the server runs as that uid.
     user: "1000:1000"
